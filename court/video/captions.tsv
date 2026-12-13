@@ -1,0 +1,9 @@
+id	start	end	tool	who	text
+open	0:00	0:04	-		Your AI assistant kept your password. Watch it stop working.
+leak	0:04	0:09	-		The real leaked copy, found on this laptop (path hidden).
+sign	0:09	0:13	1Password SSH agent	SANTA	1Password asks Santa to sign. Nothing runs without it.
+rotate	0:13	0:20	1Password CLI (op environment secret edit)		Birch: Whipped with sticks (as is tradition). The leaked copy now gets "401: naughty list".
+mission	0:20	0:35	1Password Environments + op run		Elf on the Shell, Santa's Security Elf. Keys reach it only through op run; Grok sees counts, never values.
+rule	0:35	1:00	Grok (Responses API)	KRAMPUS	Grok picks the rule from a fixed list; the evidence tests it.
+pardon	1:00	1:20	1Password SSH agent Activity tab	THE MENSCH	The agent tries to sign its own pardon. 1Password asks Santa: Deny. The Activity tab lists it.
+clerk	1:55	2:00	Grok Bot Clerk	THE CLERK	Grok Bot Clerk publishes the counts-only docket page. Scan the QR code.

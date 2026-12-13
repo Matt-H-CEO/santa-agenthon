@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# elf unhook: put hook settings back to what git has. Never touches ~/.claude.
+#  - scene/.claude/settings.json  -> restored from git (if root-owned after the freeze, prints the sudo line)
+#  - .claude/settings.json        -> this repo tracks none, so a stray one is moved to quarantine/ (gitignored), not deleted
+set -uo pipefail
+cd "$(dirname "$0")/.."
+rc=0
+if git ls-files --error-unmatch scene/.claude/settings.json >/dev/null 2>&1; then
+  if [ -w scene/.claude/settings.json ] || [ ! -e scene/.claude/settings.json ]; then
+    git checkout HEAD -- scene/.claude/settings.json && echo "unhook: scene/.claude/settings.json restored from git"
+  else
+    echo "unhook: scene/.claude/settings.json is not writable (root-owned?). Run: sudo git -C \"$PWD\" checkout HEAD -- scene/.claude/settings.json"; rc=1
+  fi
+fi
+if [ -e .claude/settings.json ] && ! git ls-files --error-unmatch .claude/settings.json >/dev/null 2>&1; then
+  mkdir -p quarantine && mv .claude/settings.json "quarantine/claude-settings.$(date +%Y%m%d-%H%M%S).json" \
+    && echo "unhook: stray .claude/settings.json moved to quarantine/"
+elif git ls-files --error-unmatch .claude/settings.json >/dev/null 2>&1; then
+  git checkout HEAD -- .claude/settings.json && echo "unhook: .claude/settings.json restored from git"
+fi
+exit $rc

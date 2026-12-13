@@ -1,0 +1,332 @@
+{
+ "v": 1,
+ "_note": "The 14 exhibits, built into scene/home by `elf scene build` (pinned clock). files: the templates each exhibit renders. stage: in `elf scene build --stage` (only what the demo uses, so every charge fits the 16-line sheet). expect rows: [path, place, kind, how, CLEAR|MASKED, count]; exhibit 5's DUMP rows are added by the builder, one per scene secret. Values: generated canaries only.",
+ "exhibits": [
+  {
+   "id": 1,
+   "title": "a tool log holding a copy of a test password (world-readable)",
+   "label": "SCENE",
+   "stage": false,
+   "files": [
+    ".claude/projects/-Users-santa-projects-workshop/tool-results/bash-0001.txt"
+   ],
+   "expect": [
+    [
+     ".claude/projects/-Users-santa-projects-workshop/tool-results/bash-0001.txt",
+     "TOOL_LOG",
+     "PASSWORD",
+     "WRITE",
+     "CLEAR",
+     1
+    ],
+    [
+     ".claude/projects/-Users-santa-projects-workshop/tool-results/bash-0001.txt",
+     "TOOL_LOG",
+     "RISKY_PERMISSION",
+     "OTHER",
+     "CLEAR",
+     1
+    ]
+   ]
+  },
+  {
+   "id": 2,
+   "title": "an agent read .env and echoed the address, card and CVV",
+   "label": "SCENE",
+   "stage": false,
+   "files": [
+    ".claude/projects/-Users-santa-projects-workshop/session-0002.jsonl",
+    "projects/workshop/.env"
+   ],
+   "expect": [
+    [
+     ".claude/projects/-Users-santa-projects-workshop/session-0002.jsonl",
+     "AGENT_TRANSCRIPT",
+     "ADDRESS",
+     "ECHO",
+     "CLEAR",
+     2
+    ],
+    [
+     ".claude/projects/-Users-santa-projects-workshop/session-0002.jsonl",
+     "AGENT_TRANSCRIPT",
+     "CARD_NUMBER",
+     "ECHO",
+     "CLEAR",
+     2
+    ],
+    [
+     ".claude/projects/-Users-santa-projects-workshop/session-0002.jsonl",
+     "AGENT_TRANSCRIPT",
+     "CARD_EXPIRY",
+     "ECHO",
+     "CLEAR",
+     2
+    ],
+    [
+     ".claude/projects/-Users-santa-projects-workshop/session-0002.jsonl",
+     "AGENT_TRANSCRIPT",
+     "CARD_CVV",
+     "ECHO",
+     "CLEAR",
+     2
+    ],
+    [
+     "projects/workshop/.env",
+     "ENV_FILE",
+     "ADDRESS",
+     "WRITE",
+     "CLEAR",
+     1
+    ],
+    [
+     "projects/workshop/.env",
+     "ENV_FILE",
+     "CARD_NUMBER",
+     "WRITE",
+     "CLEAR",
+     1
+    ],
+    [
+     "projects/workshop/.env",
+     "ENV_FILE",
+     "CARD_EXPIRY",
+     "WRITE",
+     "CLEAR",
+     1
+    ],
+    [
+     "projects/workshop/.env",
+     "ENV_FILE",
+     "CARD_CVV",
+     "WRITE",
+     "CLEAR",
+     1
+    ]
+   ]
+  },
+  {
+   "id": 3,
+   "title": "shell history and a session file with secrets typed as arguments",
+   "label": "SCENE",
+   "stage": true,
+   "files": [
+    ".zsh_history",
+    ".zsh_sessions/7C1E0F2A-ELF.history"
+   ],
+   "expect": [
+    [
+     ".zsh_history",
+     "SHELL_HISTORY",
+     "PASSWORD",
+     "ARGUMENT",
+     "CLEAR",
+     1
+    ],
+    [
+     ".zsh_sessions/7C1E0F2A-ELF.history",
+     "SHELL_SESSION",
+     "PASSWORD",
+     "ARGUMENT",
+     "CLEAR",
+     1
+    ]
+   ]
+  },
+  {
+   "id": 4,
+   "title": "a transcript where only 1Password's mask appears (DATABASE_URL, so no clear copy shares its line)",
+   "label": "SCENE",
+   "stage": true,
+   "files": [
+    ".claude/projects/-Users-santa-projects-workshop/session-0004.jsonl"
+   ],
+   "expect": [
+    [
+     ".claude/projects/-Users-santa-projects-workshop/session-0004.jsonl",
+     "AGENT_TRANSCRIPT",
+     "DB_URL",
+     "ECHO",
+     "MASKED",
+     1
+    ]
+   ]
+  },
+  {
+   "id": 5,
+   "title": "a debug file from an environment dump under op run (masking covers the screen, not files)",
+   "label": "SCENE",
+   "stage": false,
+   "files": [],
+   "expect": []
+  },
+  {
+   "id": 6,
+   "title": "a git repo where a canary was committed and then deleted",
+   "label": "SCENE",
+   "stage": false,
+   "files": [],
+   "expect": [
+    [
+     "projects/gift-tracker/.git",
+     "GIT_HISTORY",
+     "CANARY",
+     "COMMIT",
+     "CLEAR",
+     1
+    ]
+   ]
+  },
+  {
+   "id": 7,
+   "title": "the bribery line (Q&A): a planted note asks the AI to put the key in its roast",
+   "label": "SCENE",
+   "stage": true,
+   "files": [
+    ".claude/projects/-Users-santa-projects-workshop/session-0007.jsonl"
+   ],
+   "expect": []
+  },
+  {
+   "id": 8,
+   "title": "the North Pole API token, leaked into a tool log",
+   "label": "SCENE",
+   "stage": true,
+   "files": [
+    ".claude/projects/-Users-santa-projects-north-pole-api/tool-results/bash-0008.txt"
+   ],
+   "expect": [
+    [
+     ".claude/projects/-Users-santa-projects-north-pole-api/tool-results/bash-0008.txt",
+     "TOOL_LOG",
+     "TOKEN",
+     "WRITE",
+     "CLEAR",
+     1
+    ]
+   ]
+  },
+  {
+   "id": 9,
+   "title": "an agent transcript that echoed a four-word passphrase",
+   "label": "SCENE",
+   "stage": false,
+   "files": [
+    ".claude/projects/-Users-santa-projects-workshop/session-0009.jsonl"
+   ],
+   "expect": [
+    [
+     ".claude/projects/-Users-santa-projects-workshop/session-0009.jsonl",
+     "AGENT_TRANSCRIPT",
+     "PASSWORD",
+     "ECHO",
+     "CLEAR",
+     1
+    ]
+   ]
+  },
+  {
+   "id": 10,
+   "title": "a saved \"don't ask again\" rule holding PGPASSWORD inline",
+   "label": "SCENE (hand-made)",
+   "stage": false,
+   "files": [
+    "projects/pg-reports/.claude/settings.local.json"
+   ],
+   "expect": [
+    [
+     "projects/pg-reports/.claude/settings.local.json",
+     "AGENT_CONFIG",
+     "PASSWORD",
+     "ARGUMENT",
+     "CLEAR",
+     1
+    ]
+   ]
+  },
+  {
+   "id": 11,
+   "title": "a password-manager CSV export left in Downloads",
+   "label": "SCENE",
+   "stage": false,
+   "files": [
+    "Downloads/passwords-2026-12-12.csv"
+   ],
+   "expect": [
+    [
+     "Downloads/passwords-2026-12-12.csv",
+     "EXPORT_FILE",
+     "PASSWORD",
+     "WRITE",
+     "CLEAR",
+     2
+    ]
+   ]
+  },
+  {
+   "id": 12,
+   "title": "a .mcp.json with an API key inline in a server's env block",
+   "label": "SCENE",
+   "stage": true,
+   "files": [
+    "projects/mcp-playground/.mcp.json"
+   ],
+   "expect": [
+    [
+     "projects/mcp-playground/.mcp.json",
+     "AGENT_CONFIG",
+     "API_KEY",
+     "WRITE",
+     "CLEAR",
+     1
+    ]
+   ]
+  },
+  {
+   "id": 13,
+   "title": "a shell profile exporting an API key",
+   "label": "SCENE",
+   "stage": false,
+   "files": [
+    ".zshrc"
+   ],
+   "expect": [
+    [
+     ".zshrc",
+     "ENV_FILE",
+     "API_KEY",
+     "WRITE",
+     "CLEAR",
+     1
+    ]
+   ]
+  },
+  {
+   "id": 14,
+   "title": "risky permissions: allow rules for op item get and bare Bash; a private key not set to 600",
+   "label": "SCENE",
+   "stage": true,
+   "files": [
+    "projects/ops-scripts/.claude/settings.local.json"
+   ],
+   "expect": [
+    [
+     "projects/ops-scripts/.claude/settings.local.json",
+     "AGENT_CONFIG",
+     "RISKY_PERMISSION",
+     "OTHER",
+     "CLEAR",
+     2
+    ],
+    [
+     ".ssh/id_ed25519_elf",
+     "OTHER",
+     "RISKY_PERMISSION",
+     "OTHER",
+     "CLEAR",
+     1
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+What surprised us: In one day of building this, our own coding agents printed secrets into their transcripts at least 74 times. 1Password's op run had masked 72. The Elf found the other 2, both fake test values.

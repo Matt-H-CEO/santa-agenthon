@@ -1,0 +1,18 @@
+.env
+.env.*
+.venv/
+__pycache__/
+scene-out/
+court_record/
+quarantine/
+*.sig
+*.log
+logs/
+.lake/
+# built scene: generated, never committed, never printed; only the hook baseline is tracked
+scene/*
+!scene/.claude/
+scene/.claude/*
+!scene/.claude/settings.json
+.pytest_cache/
+*.egg-info/

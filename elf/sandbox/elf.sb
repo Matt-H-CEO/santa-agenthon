@@ -1,0 +1,14 @@
+(version 1)
+;; The Elf and the Fingerprinter: deny by default: its only exits are the Gate,
+;; the scene folder and your own screen. Read files; write only the pipes they were handed,
+;; /dev/null, and WRITE_DIR (the scene; /var/empty for the Fingerprinter, so nowhere).
+;; No network (not even DNS), no Mach services (so no pasteboard, no LaunchServices, no Apple Events).
+;;   sandbox-exec -f elf/sandbox/elf.sb -D WRITE_DIR=<abs path> <python> -I -B <script>
+(deny default)
+(allow process-fork)
+(allow process-exec)
+(allow signal (target self))
+(allow sysctl-read)
+(allow file-read*)
+(allow file-write-data file-ioctl (literal "/dev/null"))
+(allow file-write* (subpath (param "WRITE_DIR")))

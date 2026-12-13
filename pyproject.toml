@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "elf-on-the-shell"
+version = "0.0.1"
+description = "Finds the copies of your secrets your coding agents left behind; Grok reads only a proven charge sheet."
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+elf = "elfcli:main"
+elf-on-the-shell = "elfcli:main"
+
+[project.optional-dependencies]
+grok = ["openai>=3.68"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "elf", "gate", "mouth", "bailiff", "court", "stage"]
+python_files = ["test_*.py"]
+addopts = "-q"
+
+[tool.setuptools]
+py-modules = ["elfcli", "steps"]
+
+[tool.setuptools.packages.find]
+include = ["vocab*", "elf*", "mouth*", "bailiff*", "court*", "stage*", "gate"]
+
+[tool.setuptools.package-data]
+vocab = ["*.json", "conformance/*"]
+gate = ["bin/gate-darwin-arm64", "bin/gate-darwin-arm64.sha256"]

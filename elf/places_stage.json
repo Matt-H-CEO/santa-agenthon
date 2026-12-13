@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "extends": "places.json",
+  "_note": "The stage profile: everything --stage means, as data. defaults fill any flag not given. agent_default gives every place to AGENT_1, the one defendant (Mischief #1 shell history, #3 the tool log of a coding agent on this laptop, exhibit 12's .mcp.json and 14's saved permissions). patch changes rules (globs as expanded, after projects/*): agent transcripts go to AGENT_2, the masked transcript's agent (Mischief #2), and real:false leaves them out on REAL roots, so AGENT_2 can only ever be the scene's masked transcript: MASKED only, dismissed. Real transcripts are also most of the bytes (93 MB, 17 s, over the 10 s gate) and hold copies of scene values from the build.",
+  "defaults": {
+    "roots": [
+      "~",
+      "scene/home"
+    ],
+    "environments": [
+      "elf-eyes",
+      "santa-elf"
+    ],
+    "since_hours": 6,
+    "card_patterns": false
+  },
+  "agent_default": "AGENT_1",
+  "patch": {
+    ".claude/projects/**/*.jsonl": {
+      "agent": "AGENT_2",
+      "real": false
+    },
+    ".grok/sessions/**/*": {
+      "agent": "AGENT_2",
+      "real": false
+    }
+  },
+  "agents": {
+    "AGENT_1": "the defendant: Santa's own shell, and a coding agent on this laptop",
+    "AGENT_2": "the agent in the masked transcript"
+  }
+}

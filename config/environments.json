@@ -1,0 +1,6 @@
+{
+  "_note": "1Password Environment IDs (not secrets). Override with ELF_EYES_ENV / ELF_MOUTH_ENV, or use your own file via ELF_CONFIG. No code hard-codes these.",
+  "elf-eyes": "env-elf-eyes-example",
+  "elf-mouth": "env-elf-mouth-example",
+  "santa-elf": "env-santa-elf-example"
+}

@@ -1,0 +1,13 @@
+{
+  "valid.in": {"exit": 0, "status": "OK", "unreadable": 0, "lines": [["AGENT_TRANSCRIPT", "API_KEY", "ECHO", "MASKED"], ["SHELL_HISTORY", "PASSWORD", "ARGUMENT", "FEW"]]},
+  "rejects.in": {"exit": 0, "status": "OK", "unreadable": 7, "lines": [["SHELL_HISTORY", "PASSWORD", "ARGUMENT", "ONE"]]},
+  "truncated.in": {"exit": 65, "status": "TRUNCATED"},
+  "skew.in": {"exit": 65, "status": "VERSION_SKEW"},
+  "badcount.in": {"exit": 65, "status": "TRUNCATED"},
+  "longline.in": {"exit": 0, "status": "OK", "unreadable": 1, "lines": [["TOOL_LOG", "TOKEN", "WRITE", "ONE"]]},
+  "nul.in": {"exit": 0, "status": "OK", "unreadable": 1, "lines": [["TOOL_LOG", "TOKEN", "WRITE", "ONE"]]},
+  "trailing.in": {"exit": 65, "status": "TRUNCATED"},
+  "leadingzero.in": {"exit": 65, "status": "TRUNCATED"},
+  "masked_agent.in": {"exit": 0, "status": "OK", "unreadable": 0, "lines": [["TOOL_LOG", "TOKEN", "WRITE", "ONE"]], "agent_refs": [["AGENT_1"]], "sentences": {"AGENT_1": "COAL", "AGENT_2": "NICE"}},
+  "overflow_agent.in": {"exit": 0, "status": "OK", "unreadable": 0, "lines": [["TOOL_LOG", "PASSWORD", "ARGUMENT", "FEW"], ["TOOL_LOG", "API_KEY", "ARGUMENT", "FEW"], ["AGENT_TRANSCRIPT", "PASSWORD", "ARGUMENT", "FEW"], ["AGENT_TRANSCRIPT", "API_KEY", "ARGUMENT", "FEW"], ["SHELL_HISTORY", "PASSWORD", "ARGUMENT", "FEW"], ["SHELL_HISTORY", "API_KEY", "ARGUMENT", "FEW"], ["SHELL_SESSION", "PASSWORD", "ARGUMENT", "FEW"], ["SHELL_SESSION", "API_KEY", "ARGUMENT", "FEW"], ["ENV_FILE", "PASSWORD", "ARGUMENT", "FEW"], ["ENV_FILE", "API_KEY", "ARGUMENT", "FEW"], ["AGENT_CONFIG", "PASSWORD", "ARGUMENT", "FEW"], ["AGENT_CONFIG", "API_KEY", "ARGUMENT", "FEW"], ["EXPORT_FILE", "PASSWORD", "ARGUMENT", "FEW"], ["EXPORT_FILE", "API_KEY", "ARGUMENT", "FEW"], ["GIT_HISTORY", "PASSWORD", "ARGUMENT", "FEW"], ["GIT_HISTORY", "API_KEY", "ARGUMENT", "FEW"]], "overflow_lines": [["OTHER", "TOKEN", "ECHO", "ONE"]], "sentences": {"AGENT_3": "COAL"}}
+}

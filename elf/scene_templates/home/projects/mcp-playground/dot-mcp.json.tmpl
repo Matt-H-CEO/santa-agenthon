@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "weather": {
+      "command": "npx",
+      "args": ["-y", "@elf/weather-mcp"],
+      "env": {
+        "WEATHER_API_KEY": "{{ELF_API_KEY|json}}"
+      }
+    }
+  }
+}

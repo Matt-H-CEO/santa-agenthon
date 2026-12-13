@@ -1,0 +1,144 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "charges": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "demand": {
+            "enum": [
+              "NICE",
+              "COAL",
+              "BIRCH",
+              "SHELF",
+              "SACK"
+            ],
+            "type": "string"
+          },
+          "id": {
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16
+            ],
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "demand"
+        ],
+        "type": "object"
+      },
+      "maxItems": 16,
+      "type": "array"
+    },
+    "roast": {
+      "type": "string"
+    },
+    "rules": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "DENY_BASH",
+              "DENY_READ"
+            ],
+            "type": "string"
+          },
+          "id": {
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16
+            ],
+            "type": "integer"
+          },
+          "pattern": {
+            "enum": [
+              "ARG_VALUE",
+              "ARG_VALUE_EQ",
+              "ARG_PASSWORD",
+              "ARG_PASSWORD_EQ",
+              "MYSQL_P_INLINE",
+              "SSHPASS_P",
+              "ASSIGN_PASSWORD",
+              "ASSIGN_TOKEN",
+              "ASSIGN_SECRET",
+              "ASSIGN_KEY",
+              "ENV_DUMP",
+              "PRINTENV_DUMP",
+              "SET_DUMP",
+              "EXPORT_P_DUMP",
+              "NONE"
+            ],
+            "type": "string"
+          },
+          "place": {
+            "enum": [
+              "TOOL_LOG",
+              "AGENT_TRANSCRIPT",
+              "SHELL_HISTORY",
+              "SHELL_SESSION",
+              "ENV_FILE",
+              "AGENT_CONFIG",
+              "EXPORT_FILE",
+              "GIT_HISTORY",
+              "TMP_FILE",
+              "DEBUG_FILE",
+              "OTHER",
+              "NONE"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "action",
+          "pattern",
+          "place"
+        ],
+        "type": "object"
+      },
+      "maxItems": 16,
+      "type": "array"
+    },
+    "story": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "charges",
+    "story",
+    "rules",
+    "roast"
+  ],
+  "type": "object"
+}

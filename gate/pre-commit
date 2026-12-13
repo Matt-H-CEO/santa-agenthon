@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# gate/pre-commit: when a commit stages anything under gate/,
+# The proofs must be green and the committed binary must be the proven build.
+# Install: ln -s ../../gate/pre-commit "$(git rev-parse --git-common-dir)/hooks/pre-commit"
+set -uo pipefail
+root=$(git rev-parse --show-toplevel)
+git diff --cached --name-only | grep -q '^gate/' || exit 0
+out=$("$root/gate/check-proofs.sh" --release 2>&1)
+rc=$?
+echo "$out" | tail -4
+[ $rc -eq 0 ] || echo "pre-commit: gate/check-proofs.sh --release is RED (gate/release.sh refreshes the binary once proofs are green)"
+exit $rc

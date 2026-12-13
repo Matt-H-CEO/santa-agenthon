@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""fake-op: a faithful stand-in for the 1Password CLI until the 1:45 merge (docs/VOCAB.md section 11).
+
+Supports exactly:
+  fake-op run --environment <id> [--environment <id> ...] -- <cmd> [args...]
+      Runs cmd with the fixture's values in its environment and masks every
+      concealed value on stdout and stderr, like `op run` (no --no-masking).
+  fake-op environment secret edit <NAME> --environment <id> [--format json] -
+      Reads {"value": ..., "concealed": ...} on stdin, stores it in the
+      gitignored overlay scene-out/fake-op-state.json, and prints the secret
+      with the value withheld when concealed, like `op environment secret edit`.
+Anything else: exit 2, "fake-op: unsupported", nothing on stdout.
+Fake values only (fixtures/fake-op.json). Never prints a concealed value.
+"""
+import json
+import os
+import subprocess
+import sys
+import threading
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+FIXTURE = ROOT / "fixtures" / "fake-op.json"
+STATE = ROOT / "scene-out" / "fake-op-state.json"
+MASK = "<concealed by 1Password>"
+
+
+def unsupported(what: str) -> None:
+    print(f"fake-op: unsupported: {what}", file=sys.stderr)
+    sys.exit(2)
+
+
+def environments() -> dict:
+    envs = json.loads(FIXTURE.read_text())["environments"]
+    if STATE.exists():
+        for env_id, secrets in json.loads(STATE.read_text()).items():
+            envs.setdefault(env_id, {}).update(secrets)
+    return envs
+
+
+def pump(src, dst, concealed: list[str]) -> None:
+    for raw in iter(src.readline, b""):
+        line = raw.decode("utf-8", "replace")
+        for value in concealed:
+            line = line.replace(value, MASK)
+        dst.write(line)
+        dst.flush()
+
+
+def cmd_run(args: list[str]) -> None:
+    if "--" not in args:
+        unsupported("run without --")
+    split = args.index("--")
+    flags, cmd = args[:split], args[split + 1:]
+    env_ids, i = [], 0
+    while i < len(flags):
+        if flags[i] == "--environment" and i + 1 < len(flags):
+            env_ids.append(flags[i + 1])
+            i += 2
+        else:
+            unsupported(f"run flag {flags[i]}")
+    if not env_ids or not cmd:
+        unsupported("run needs --environment and a command")
+    envs = environments()
+    child_env, concealed = dict(os.environ), []
+    for env_id in env_ids:
+        if env_id not in envs:
+            unsupported(f"unknown environment {env_id}")
+        for name, secret in envs[env_id].items():
+            if "value" not in secret:
+                continue  # a secret with no value yet sets nothing, like an unset variable
+            child_env[name] = secret["value"]
+            if secret.get("concealed", True) and secret["value"]:
+                concealed.append(secret["value"])  # never mask the empty string (it matches everywhere)
+    proc = subprocess.Popen(cmd, env=child_env, stdin=sys.stdin, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    threads = [threading.Thread(target=pump, args=(proc.stdout, sys.stdout, concealed)),
+               threading.Thread(target=pump, args=(proc.stderr, sys.stderr, concealed))]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    sys.exit(proc.wait())
+
+
+def cmd_secret_edit(args: list[str]) -> None:
+    name, env_id, fmt, from_stdin, i = None, None, "human-readable", False, 0
+    while i < len(args):
+        a = args[i]
+        if a == "--environment" and i + 1 < len(args):
+            env_id, i = args[i + 1], i + 2
+        elif a == "--format" and i + 1 < len(args):
+            fmt, i = args[i + 1], i + 2
+        elif a == "-":
+            from_stdin, i = True, i + 1
+        elif not a.startswith("-") and name is None:
+            name, i = a, i + 1
+        else:
+            unsupported(f"secret edit argument {a.split('=')[0]}")
+    if not (name and env_id and from_stdin):
+        unsupported("secret edit needs NAME, --environment and - (JSON on stdin)")
+    change = json.loads(sys.stdin.read())
+    existing = environments().get(env_id, {}).get(name)
+    if existing is None and "value" not in change:
+        unsupported("secret edit of a new secret needs a value")
+    secret = dict(existing or {"concealed": True})
+    secret.update({k: change[k] for k in ("value", "concealed") if k in change})
+    state = json.loads(STATE.read_text()) if STATE.exists() else {}
+    state.setdefault(env_id, {})[name] = secret
+    STATE.parent.mkdir(exist_ok=True)
+    tmp = STATE.with_suffix(".tmp")
+    tmp.write_text(json.dumps(state))
+    os.chmod(tmp, 0o600)
+    os.replace(tmp, STATE)
+    shown = {"name": name, "concealed": secret.get("concealed", True)}
+    if not shown["concealed"]:
+        shown["value"] = secret.get("value")  # faithful: op shows unconcealed values (VOCAB section 11)
+    print(json.dumps(shown) if fmt == "json" else "\n".join(f"{k}: {v}" for k, v in shown.items()))
+
+
+def main(argv: list[str]) -> None:
+    if argv[:1] == ["run"]:
+        cmd_run(argv[1:])
+    elif argv[:3] == ["environment", "secret", "edit"]:
+        cmd_secret_edit(argv[3:])
+    else:
+        words = []
+        for a in argv[:3]:
+            if a.startswith("-"):
+                break  # never echo flags or what follows them (a value could be there)
+            words.append(a)
+        unsupported(" ".join(words) or "(no command)")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

@@ -1,0 +1,35 @@
+{
+  "_note": "FAKE values for scripts/fake-op only; never real secrets",
+  "environments": {
+    "env-elf-eyes-example": {
+      "NORTH_POLE_TOKEN": {
+        "value": "ELF-FAKE-np-c50bcb0715f5f08c82a3107a",
+        "concealed": true
+      },
+      "ELF_CANARY_1": {
+        "value": "ELF-FAKE-canary-d93e46892e8763baff02a07c",
+        "concealed": true
+      }
+    },
+    "env-santa-elf-example": {
+      "SHOP_PASSWORD": {
+        "value": "ELF-FAKE-pw-f2e17c3bb4dfc27cedfd",
+        "concealed": true
+      },
+      "LOG_LEVEL": {
+        "value": "debug",
+        "concealed": false
+      }
+    },
+    "env-elf-mouth-example": {
+      "GROKBOT_WEBHOOK_URL": {
+        "value": "http://127.0.0.1:8765/fake-grokbot-webhook",
+        "concealed": false
+      },
+      "GROKBOT_WEBHOOK_KEY": {
+        "value": "ELF-FAKE-webhook-288a9c8007b0720f28bc1ba0",
+        "concealed": true
+      }
+    }
+  }
+}

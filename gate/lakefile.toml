@@ -1,0 +1,10 @@
+name = "gate"
+version = "0.1.0"
+defaultTargets = ["gate"]
+
+[[lean_lib]]
+name = "Gate"
+
+[[lean_exe]]
+name = "gate"
+root = "Main"

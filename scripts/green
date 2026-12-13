@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# scripts/green: exit 0 only if `make test` and `make smoke` are both green.
+cd "$(dirname "$0")/.."
+t=$(.venv/bin/python -m pytest -rfE 2>&1 | grep -E "^(FAILED|ERROR)| passed| failed" | tail -3)
+s=$(make smoke 2>&1 | grep -E "^FAIL|^SMOKE")
+echo "$t"; echo "$s"
+echo "$t" | grep -qE "^(FAILED|ERROR)|[1-9][0-9]* failed" && exit 1
+echo "$s" | grep -qE "^FAIL|[1-9][0-9]* failed" && exit 1
+echo "$s" | grep -q "^SMOKE" || exit 1
+exit 0

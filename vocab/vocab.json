@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "stream_format": "ELF1",
+  "sheet_format": "SHEET1",
+  "place": ["TOOL_LOG", "AGENT_TRANSCRIPT", "SHELL_HISTORY", "SHELL_SESSION", "ENV_FILE", "AGENT_CONFIG", "EXPORT_FILE", "GIT_HISTORY", "TMP_FILE", "DEBUG_FILE", "OTHER"],
+  "kind": ["PASSWORD", "API_KEY", "TOKEN", "PRIVATE_KEY", "DB_URL", "CARD_NUMBER", "CARD_CVV", "CARD_EXPIRY", "ADDRESS", "PERSON_NAME", "CANARY", "RISKY_PERMISSION"],
+  "how": ["ARGUMENT", "ECHO", "DUMP", "WRITE", "COMMIT", "OTHER"],
+  "copy_state": ["MASKED", "CLEAR"],
+  "band": ["ONE", "FEW", "MANY", "HUNDREDS", "THOUSANDS", "MASKED"],
+  "band_thresholds": [
+    {"band": "ONE", "min": 1, "max": 1},
+    {"band": "FEW", "min": 2, "max": 9},
+    {"band": "MANY", "min": 10, "max": 99},
+    {"band": "HUNDREDS", "min": 100, "max": 999},
+    {"band": "THOUSANDS", "min": 1000, "max": null}
+  ],
+  "severity": ["THOUSANDS", "HUNDREDS", "MANY", "FEW", "ONE", "MASKED"],
+  "mode": ["HOLIDAY", "MONDAY"],
+  "replay_result": ["OK", "MISSES_A_VARIANT", "BLOCKS_NORMAL_WORK", "BOTH"],
+  "standing": ["NICE", "COAL", "BIRCH", "SHELF", "SACK"],
+  "agent_ref": ["AGENT_1", "AGENT_2", "AGENT_3", "AGENT_4", "AGENT_5", "AGENT_6", "AGENT_7", "AGENT_8", "AGENT_9"],
+  "case_status": ["OK", "TRUNCATED", "VERSION_SKEW", "TOO_MANY"],
+  "rule_action": ["DENY_BASH", "DENY_READ"],
+  "match_type": ["ARG_TOKEN", "ARG_PREFIX", "ASSIGN_NAME_SUFFIX", "COMMAND_REDIRECT", "COMMAND_ARGS"],
+  "patterns": [
+    {"id": "ARG_VALUE", "tool": "Bash", "match": "ARG_TOKEN", "text": "--value"},
+    {"id": "ARG_VALUE_EQ", "tool": "Bash", "match": "ARG_PREFIX", "text": "--value="},
+    {"id": "ARG_PASSWORD", "tool": "Bash", "match": "ARG_TOKEN", "text": "--password"},
+    {"id": "ARG_PASSWORD_EQ", "tool": "Bash", "match": "ARG_PREFIX", "text": "--password="},
+    {"id": "MYSQL_P_INLINE", "tool": "Bash", "match": "ARG_PREFIX", "text": "-p", "command": "mysql"},
+    {"id": "SSHPASS_P", "tool": "Bash", "match": "COMMAND_ARGS", "text": "sshpass -p"},
+    {"id": "ASSIGN_PASSWORD", "tool": "Bash", "match": "ASSIGN_NAME_SUFFIX", "text": "PASSWORD"},
+    {"id": "ASSIGN_TOKEN", "tool": "Bash", "match": "ASSIGN_NAME_SUFFIX", "text": "TOKEN"},
+    {"id": "ASSIGN_SECRET", "tool": "Bash", "match": "ASSIGN_NAME_SUFFIX", "text": "SECRET"},
+    {"id": "ASSIGN_KEY", "tool": "Bash", "match": "ASSIGN_NAME_SUFFIX", "text": "_KEY"},
+    {"id": "ENV_DUMP", "tool": "Bash", "match": "COMMAND_REDIRECT", "text": "env"},
+    {"id": "PRINTENV_DUMP", "tool": "Bash", "match": "COMMAND_REDIRECT", "text": "printenv"},
+    {"id": "SET_DUMP", "tool": "Bash", "match": "COMMAND_REDIRECT", "text": "set"},
+    {"id": "EXPORT_P_DUMP", "tool": "Bash", "match": "COMMAND_REDIRECT", "text": "export -p"}
+  ],
+  "limits": {"max_lines": 16, "max_replay_results": 3, "max_line_bytes": 128, "max_records": 1000000, "bits_bound": 207, "event_text_chars": 1000, "event_line_bytes": 4096},
+  "exit_codes": {"ok": 0, "not_installed": 1, "banned": 2, "usage": 64, "data": 65}
+}

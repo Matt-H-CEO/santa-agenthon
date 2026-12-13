@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# ./trial: the walking skeleton end to end (docs/VOCAB.md). Options: --mode live|cached, --run-name NAME, --stage
+set -euo pipefail
+cd "$(dirname "$0")"
+exec .venv/bin/python -I scripts/trial.py "$@"

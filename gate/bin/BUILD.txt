@@ -1,0 +1,5 @@
+gate-darwin-arm64  sha256 43ed59add4b54b3be32a1d70ea5517847262d514360e1a20821f444b187bb223
+built by gate/release.sh after gate/check-proofs.sh was GREEN
+lean 4.36.0  (gate/lean-toolchain: leanprover/lean4:v4.36.0)
+lean sources sha256 5e483537d66c547790fa5f328f779d5d0484e3e10cdb15cb0efecc9589c48d8d  (lean-toolchain lakefile.toml Main.lean Gate.lean Gate/*.lean, in that order)
+rebuild: cd gate && lake build && shasum -a 256 .lake/build/bin/gate   (the build is reproducible)

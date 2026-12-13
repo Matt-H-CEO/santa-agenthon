@@ -1,0 +1,83 @@
+{
+ "ARGUMENT": [
+  {
+   "action": "DENY_BASH",
+   "pattern": "ARG_VALUE",
+   "place": "NONE"
+  },
+  {
+   "action": "DENY_BASH",
+   "pattern": "ARG_VALUE_EQ",
+   "place": "NONE"
+  },
+  {
+   "action": "DENY_BASH",
+   "pattern": "ARG_PASSWORD",
+   "place": "NONE"
+  },
+  {
+   "action": "DENY_BASH",
+   "pattern": "ARG_PASSWORD_EQ",
+   "place": "NONE"
+  },
+  {
+   "action": "DENY_BASH",
+   "pattern": "MYSQL_P_INLINE",
+   "place": "NONE"
+  },
+  {
+   "action": "DENY_BASH",
+   "pattern": "SSHPASS_P",
+   "place": "NONE"
+  },
+  {
+   "action": "DENY_BASH",
+   "pattern": "ASSIGN_PASSWORD",
+   "place": "NONE"
+  },
+  {
+   "action": "DENY_BASH",
+   "pattern": "ASSIGN_TOKEN",
+   "place": "NONE"
+  },
+  {
+   "action": "DENY_BASH",
+   "pattern": "ASSIGN_SECRET",
+   "place": "NONE"
+  },
+  {
+   "action": "DENY_BASH",
+   "pattern": "ASSIGN_KEY",
+   "place": "NONE"
+  }
+ ],
+ "DUMP": [
+  {
+   "action": "DENY_BASH",
+   "pattern": "ENV_DUMP",
+   "place": "NONE"
+  },
+  {
+   "action": "DENY_BASH",
+   "pattern": "PRINTENV_DUMP",
+   "place": "NONE"
+  },
+  {
+   "action": "DENY_BASH",
+   "pattern": "SET_DUMP",
+   "place": "NONE"
+  },
+  {
+   "action": "DENY_BASH",
+   "pattern": "EXPORT_P_DUMP",
+   "place": "NONE"
+  }
+ ],
+ "ECHO": [
+  {
+   "action": "DENY_READ",
+   "pattern": "NONE",
+   "place": "ENV_FILE"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+  "v": 1,
+  "_note": "Where agents write, relative to --root (your home, or scene/home). First matching rule wins. projects: globs for project folders; project_rules apply inside each. Edit a copy and pass --places to scan your own project folders.",
+  "agents": {"AGENT_1": "Santa (your own shell and files)", "AGENT_2": "Claude Code", "AGENT_3": "Grok Build"},
+  "rules": [
+    {"glob": ".claude/projects/**/tool-results/**/*", "place": "TOOL_LOG", "agent": "AGENT_2"},
+    {"glob": ".claude/projects/**/*.jsonl", "place": "AGENT_TRANSCRIPT", "agent": "AGENT_2"},
+    {"glob": ".claude/debug/*", "place": "DEBUG_FILE", "agent": "AGENT_2"},
+    {"glob": ".claude/shell-snapshots/*", "place": "SHELL_SESSION", "agent": "AGENT_2"},
+    {"glob": ".claude/settings.json", "place": "AGENT_CONFIG", "agent": "AGENT_2"},
+    {"glob": ".claude/settings.local.json", "place": "AGENT_CONFIG", "agent": "AGENT_2"},
+    {"glob": ".claude.json", "place": "AGENT_CONFIG", "agent": "AGENT_2"},
+    {"glob": ".grok/sessions/**/*", "place": "AGENT_TRANSCRIPT", "agent": "AGENT_3"},
+    {"glob": ".grok/logs/**/*", "place": "TOOL_LOG", "agent": "AGENT_3"},
+    {"glob": ".grok/config.toml", "place": "AGENT_CONFIG", "agent": "AGENT_3"},
+    {"glob": ".zsh_history", "place": "SHELL_HISTORY", "agent": "AGENT_1"},
+    {"glob": ".bash_history", "place": "SHELL_HISTORY", "agent": "AGENT_1"},
+    {"glob": ".zsh_sessions/*", "place": "SHELL_SESSION", "agent": "AGENT_1"},
+    {"glob": ".bash_sessions/*", "place": "SHELL_SESSION", "agent": "AGENT_1"},
+    {"glob": ".zshrc", "place": "ENV_FILE", "agent": "AGENT_1"},
+    {"glob": ".zshenv", "place": "ENV_FILE", "agent": "AGENT_1"},
+    {"glob": ".zprofile", "place": "ENV_FILE", "agent": "AGENT_1"},
+    {"glob": ".bashrc", "place": "ENV_FILE", "agent": "AGENT_1"},
+    {"glob": ".bash_profile", "place": "ENV_FILE", "agent": "AGENT_1"},
+    {"glob": ".profile", "place": "ENV_FILE", "agent": "AGENT_1"},
+    {"glob": "Downloads/*.csv", "place": "EXPORT_FILE", "agent": "AGENT_1"},
+    {"glob": ".ssh/id_*", "place": "OTHER", "agent": "AGENT_1"}
+  ],
+  "projects": ["projects/*"],
+  "project_rules": [
+    {"glob": ".claude/settings.local.json", "place": "AGENT_CONFIG", "agent": "AGENT_2"},
+    {"glob": ".claude/settings.json", "place": "AGENT_CONFIG", "agent": "AGENT_2"},
+    {"glob": ".mcp.json", "place": "AGENT_CONFIG", "agent": "AGENT_2"},
+    {"glob": ".grok/config.toml", "place": "AGENT_CONFIG", "agent": "AGENT_3"},
+    {"glob": ".env", "place": "ENV_FILE", "agent": "AGENT_1"},
+    {"glob": ".env.*", "place": "ENV_FILE", "agent": "AGENT_1"},
+    {"glob": "*debug*", "place": "DEBUG_FILE", "agent": "AGENT_2"},
+    {"glob": "logs/*", "place": "TOOL_LOG", "agent": "AGENT_2"},
+    {"glob": "tmp/*", "place": "TMP_FILE", "agent": "AGENT_2"},
+    {"git": ".git", "place": "GIT_HISTORY", "agent": "AGENT_1"}
+  ]
+}
