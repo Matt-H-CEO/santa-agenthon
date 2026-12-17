@@ -209,7 +209,7 @@ def test_clerk_posts_this_runs_own_sheet_fixture_by_default_live_through_op_run_
     (tmp_path / "sheet.txt").write_text("SHEET1 HOLIDAY\nEND\n")
     monkeypatch.setenv("ELF_MOUTH_ENV", "env-id-for-test")
     fixture = direct.argv_for(clerk_step(), False, run_dir=tmp_path, real=False)
-    assert "--live" not in fixture and str(tmp_path / "sheet.txt") in fixture and "op" not in fixture[0]
+    assert "--live" not in fixture and str(tmp_path / "sheet.txt") in fixture and fixture[0] != "op"
     live = direct.argv_for(clerk_step(), False, run_dir=tmp_path, real=True)
     assert live[:5] == ["op", "run", "--environment", "env-id-for-test", "--"] and "--live" in live
     assert str(tmp_path / "sheet.txt") in live
